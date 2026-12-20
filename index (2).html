@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Lampaq Camp — camping praktis di destinasi alam Lombok. Booking lokasi, sewa perlengkapan camping, dan paket grill.">
+<meta name="theme-color" content="#1B4332">
+<title>Lampaq Camp | Camping Ground & Rental Outdoor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1B4332;--primary-light:#2D6A4F;--accent:#E76F51;--accent-hover:#D65A3B;--cream:#FAF8F5;--sand:#F1ECE1;--wood:#5C4033;--dark:#1F2937;--muted:#6B7280;--white:#fff;--shadow:0 12px 30px rgba(27,67,50,.10);--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0;scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--cream);color:var(--dark);line-height:1.65}
+a{text-decoration:none;color:inherit}img{max-width:100%;display:block}
+.container{width:min(1160px,90%);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:rgba(250,248,245,.94);backdrop-filter:blur(12px);border-bottom:1px solid rgba(27,67,50,.12)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;min-height:76px;gap:20px}
+.logo{font-size:1.45rem;font-weight:800;color:var(--primary);letter-spacing:-1px}.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:25px;list-style:none;font-size:.92rem;font-weight:700}.nav-links a:hover{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 21px;border-radius:999px;font-weight:800;border:0;cursor:pointer;transition:.2s;font:inherit;font-size:.92rem}
+.btn-primary{background:var(--accent);color:white}.btn-primary:hover{background:var(--accent-hover);transform:translateY(-2px)}
+.btn-outline{border:1px solid var(--primary);color:var(--primary);background:transparent}.btn-outline:hover{background:var(--primary);color:white}
+.menu-toggle{display:none;background:none;border:0;font-size:1.6rem;color:var(--primary)}
+.hero{padding:70px 0 64px;background:linear-gradient(115deg,var(--cream) 0%,#f3eadb 100%);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}
+.eyebrow{display:inline-block;color:var(--primary-light);background:#e4eee6;padding:7px 13px;border-radius:999px;font-weight:800;font-size:.78rem;letter-spacing:.04em;margin-bottom:18px}
+h1{font-size:clamp(2.5rem,5vw,4.4rem);line-height:1.12;letter-spacing:-2.6px;color:var(--primary);margin-bottom:20px}
+h1 em{font-style:normal;color:var(--accent)}
+.hero p{font-size:1.05rem;color:var(--muted);max-width:540px;margin-bottom:27px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-visual{min-height:390px;border-radius:30px;background:linear-gradient(180deg,rgba(17,48,34,.04),rgba(17,48,34,.52)),url('https://image.idntimes.com/post/20250104/1000487620-e17ddc333fefbb20deceb4342cc5a897.jpg') center/cover;position:relative;box-shadow:var(--shadow)}
+.visual-label{position:absolute;bottom:22px;left:22px;background:white;padding:15px 18px;border-radius:16px;font-weight:800;color:var(--primary);box-shadow:var(--shadow)}
+.visual-label small{display:block;color:var(--muted);font-weight:600;font-size:.76rem}
+.stats{display:flex;gap:25px;margin-top:30px;flex-wrap:wrap}.stat strong{display:block;color:var(--primary);font-size:1.35rem}.stat span{font-size:.8rem;color:var(--muted)}
+section{padding:76px 0}.section-head{text-align:center;max-width:700px;margin:0 auto 38px}.section-head .eyebrow{margin-bottom:12px}
+h2{font-size:clamp(1.8rem,3.3vw,2.7rem);color:var(--primary);line-height:1.2;letter-spacing:-1px;margin-bottom:13px}.section-head p{color:var(--muted)}
+.locations{background:white}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.location-card,.package-card,.gear-card{background:white;border:1px solid #e9e5dc;border-radius:var(--radius);overflow:hidden;box-shadow:0 5px 20px rgba(0,0,0,.035);transition:.2s}
+.location-card:hover,.package-card:hover,.gear-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.location-image{height:210px;overflow:hidden;background:#e8eee8}.location-image img{width:100%;height:100%;object-fit:cover;transition:transform .45s}.location-card:hover .location-image img{transform:scale(1.06)}.photo-note{font-size:.72rem!important;color:#89918a!important;margin-top:8px}.location-content{padding:20px}.location-content h3{color:var(--primary);margin-bottom:5px}.location-content p{color:var(--muted);font-size:.9rem}
+.location-tag{display:inline-block;margin-top:12px;color:var(--primary-light);background:#e8f0e8;border-radius:999px;padding:5px 10px;font-size:.75rem;font-weight:800}
+.packages{background:var(--sand)}.package-card{padding:25px;position:relative}.package-card h3{color:var(--primary);font-size:1.2rem}.price{font-size:1.8rem;font-weight:800;color:var(--accent);margin:10px 0}.price small{font-size:.78rem;color:var(--muted);font-weight:600}
+.package-card p{color:var(--muted);font-size:.9rem}.package-card ul{list-style:none;margin:18px 0 22px}.package-card li{padding:7px 0;font-size:.9rem}.package-card li:before{content:'✓';color:var(--primary-light);font-weight:900;margin-right:9px}
+.featured{border:2px solid var(--accent)}.popular{position:absolute;top:14px;right:14px;background:var(--accent);color:white;font-size:.7rem;font-weight:800;padding:5px 9px;border-radius:999px}
+.rental{background:white}.gear-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.gear-card{padding:18px}.gear-icon{height:95px;border-radius:12px;background:#edf2e9;display:grid;place-items:center;font-size:2.8rem;margin-bottom:15px}.gear-card h3{font-size:1rem;color:var(--primary)}.gear-card p{font-size:.8rem;color:var(--muted);margin:5px 0 12px}.gear-price{font-weight:800;color:var(--accent);margin-bottom:12px}.gear-card button{width:100%}
+.booking{background:var(--primary);color:white}.booking h2{color:white}.booking .section-head p{color:#d5e2d8}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}.booking-form,.summary{background:white;color:var(--dark);padding:28px;border-radius:var(--radius)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:16px}.field label{display:block;font-size:.82rem;font-weight:800;color:var(--primary);margin-bottom:7px}.field input,.field select,.field textarea{width:100%;padding:12px 13px;border:1px solid #ddd8ce;border-radius:10px;font:inherit;font-size:.9rem;background:#fff}.field textarea{resize:vertical;min-height:80px}
+.summary h3{color:var(--primary);margin-bottom:12px}.cart-list{min-height:90px;color:var(--muted);font-size:.9rem}.cart-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eee}.cart-row button{border:0;background:none;color:var(--accent);cursor:pointer;font-weight:800}.total{border-top:2px solid var(--sand);margin-top:15px;padding-top:15px;display:flex;justify-content:space-between;font-weight:800}.total strong{color:var(--accent);font-size:1.25rem}.summary-note{font-size:.78rem;color:var(--muted);margin-top:13px}
+.features{background:var(--cream)}.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.feature{padding:22px;background:white;border-radius:var(--radius);border:1px solid #e9e5dc}.feature-icon{font-size:1.8rem}.feature h3{color:var(--primary);margin:8px 0}.feature p{font-size:.88rem;color:var(--muted)}
+.cta{background:var(--sand);text-align:center}.cta p{color:var(--muted);margin:10px auto 22px;max-width:600px}
+footer{background:#143326;color:#d9e5dc;padding:35px 0}.footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.footer-logo{font-weight:800;font-size:1.3rem;color:white}.footer-logo span{color:var(--accent)}footer p{font-size:.8rem;color:#b6c8bc}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.hero-visual{min-height:330px}.cards{grid-template-columns:repeat(2,1fr)}.gear-grid{grid-template-columns:repeat(2,1fr)}.booking-grid{grid-template-columns:1fr}.feature-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.nav-links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--cream);padding:20px 5%;flex-direction:column;gap:16px;border-bottom:1px solid #ddd}.nav-links.open{display:flex}.nav-inner>.btn{display:none}.menu-toggle{display:block}.hero{padding:48px 0}.hero-visual{min-height:270px}.stats{gap:15px}.cards,.gear-grid,.feature-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}section{padding:55px 0}.booking-form,.summary{padding:20px}}
+</style>
+</head>
+<body>
+<nav><div class="container nav-inner">
+<a class="logo" href="#home">🏕️ LAMPAQ<span>CAMP</span></a>
+<ul class="nav-links" id="navLinks"><li><a href="#lokasi">Lokasi</a></li><li><a href="#paket">Paket</a></li><li><a href="#rental">Sewa Alat</a></li><li><a href="#fitur">Keunggulan</a></li><li><a href="#booking">Booking</a></li></ul>
+<a class="btn btn-primary" href="#booking">Booking Sekarang</a><button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+</div></nav>
+<main>
+<section class="hero" id="home"><div class="container hero-grid">
+<div><span class="eyebrow">CAMPING PRAKTIS • DESTINASI LOMBOK</span><h1>Jelajahi alam.<br><em>Tanpa repot.</em></h1><p>Nikmati pengalaman camping di destinasi alam Lombok. Pilih lokasi, pesan paket, dan sewa perlengkapan outdoor dalam satu layanan Lampaq Camp.</p>
+<div class="hero-actions"><a class="btn btn-primary" href="#booking">Mulai Booking ↗</a><a class="btn btn-outline" href="#lokasi">Jelajahi Lokasi</a></div>
+<div class="stats"><div class="stat"><strong>5+ Lokasi</strong><span>Destinasi mitra</span></div><div class="stat"><strong>One Platform</strong><span>Booking praktis</span></div><div class="stat"><strong>All-in Package</strong><span>Alat & grill</span></div></div>
+</div><div class="hero-visual"><div class="visual-label">Your Outdoor Escape<small>Camping lebih mudah bersama Lampaq Camp</small></div></div>
+</div></section>
+<section class="locations" id="lokasi"><div class="container"><div class="section-head"><span class="eyebrow">DESTINASI MITRA</span><h2>Temukan tempat untuk cerita baru</h2><p>Rencana jaringan awal Lampaq Camp di destinasi alam Lombok.</p></div>
+<div class="cards">
+<article class="location-card"><div class="location-image"><img src="https://d34vm3j4h7f97z.cloudfront.net/original/4X/2/2/5/225c900a560c267c66e32c9491bbebe9adca2cb9.jpeg" alt="Air terjun dan hutan hijau di kawasan Timbanuh" loading="lazy"></div><div class="location-content"><h3>Timbanuh</h3><p>Suasana hutan tropis dan air terjun di kaki kawasan Gunung Rinjani, cocok untuk pencinta alam.</p><span class="location-tag">Hutan & Air Terjun</span><p class="photo-note">Foto kawasan Timbanuh — visual destinasi.</p></div></article>
+<article class="location-card"><div class="location-image"><img src="https://www.novo-monde.com/app/uploads/2023/03/Bukit-Selong-1024x680.jpg" alt="Hamparan sawah dan perbukitan di Sembalun" loading="lazy"></div><div class="location-content"><h3>Sembalun</h3><p>Pemandangan perbukitan, lahan pertanian, dan lanskap Gunung Rinjani yang luas.</p><span class="location-tag">Pegunungan & Savana</span><p class="photo-note">Foto lanskap Bukit Selong, Sembalun.</p></div></article>
+<article class="location-card"><div class="location-image"><img src="https://images.squarespace-cdn.com/content/v1/57483e0df699bbec3bf5f6ef/b63bc561-f932-493e-93ce-c861c45dd71e/tetebatu-lombok.jpg?format=1000w" alt="Air terjun di tengah hutan Tetebatu" loading="lazy"></div><div class="location-content"><h3>Tetebatu</h3><p>Nuansa pedesaan yang sejuk, persawahan hijau, dan air terjun di sekitar hutan tropis.</p><span class="location-tag">Desa Wisata & Air Terjun</span><p class="photo-note">Foto air terjun kawasan Tetebatu.</p></div></article>
+<article class="location-card"><div class="location-image"><img src="https://image.idntimes.com/post/20250104/1000487620-e17ddc333fefbb20deceb4342cc5a897.jpg" alt="Area camping di tepi pantai Lombok" loading="lazy"></div><div class="location-content"><h3>Destinasi Pantai</h3><p>Pilihan camping di kawasan pesisir dengan pemandangan laut dan suasana matahari terbit.</p><span class="location-tag">Pantai & Camping</span><p class="photo-note">Foto area camping pesisir Labuhan Haji, Lombok Timur.</p></div></article>
+<article class="location-card"><div class="location-image"><img src="https://assets.pikiran-rakyat.com/crop/0x0%3A0x0/720x0/webp/photo/2024/06/20/646153056.jpeg" alt="Aliran sungai alami di kawasan hijau Lombok Timur" loading="lazy"></div><div class="location-content"><h3>Sungai Tempasan, Pringgasela</h3><p>Rencana destinasi mitra dengan konsep wisata alam di sekitar aliran sungai dan pepohonan rindang.</p><span class="location-tag">Sungai & Alam</span><p class="photo-note">Ilustrasi suasana sungai di Lombok Timur, bukan foto terverifikasi Sungai Tempasan.</p></div></article>
+<article class="location-card"><div class="location-image"><img src="https://images.myguide-cdn.com/lombokandgilis/companies/lombok-gili-islands-2-day-camping-trip-with-snorkelling/large/lombok-gili-islands-2-day-camping-trip-with-snorkelling-5205148.jpg" alt="Tenda camping di tepi pantai Lombok" loading="lazy"></div><div class="location-content"><h3>Lokasi Mitra Lain</h3><p>Jaringan destinasi baru yang dapat berkembang melalui kerja sama dengan pengelola wisata lokal.</p><span class="location-tag">Segera Hadir</span><p class="photo-note">Foto referensi camping tepi pantai di kawasan Lombok.</p></div></article>
+</div></div></section>
+<section class="packages" id="paket"><div class="container"><div class="section-head"><span class="eyebrow">PAKET CAMPING</span><h2>Pilih paket sesuai petualanganmu</h2><p>Harga indikatif mengikuti proposal Lampaq Camp. Konfirmasi ketersediaan dan harga final melalui admin.</p></div>
+<div class="cards">
+<article class="package-card featured"><span class="popular">FAVORIT</span><h3>Camp Starter</h3><div class="price">Rp200.000 <small>/ paket (indikatif)</small></div><p>Paket awal untuk camping 4 orang.</p><ul><li>Tenda kapasitas 4 orang</li><li>Matras</li><li>Sleeping bag</li><li>Lantern / lampu</li><li>Bisa tambah paket grill</li></ul><a class="btn btn-primary" href="#booking">Pilih Paket</a></article>
+<article class="package-card"><h3>Grill Basic</h3><div class="price">Rp150.000 <small>/ paket (estimasi)</small></div><p>Lengkapi momen camping dengan sesi grill.</p><ul><li>Paket grill dasar</li><li>Peralatan panggangan</li><li>Cocok untuk aktivitas bersama</li><li>Detail isi paket dikonfirmasi admin</li></ul><a class="btn btn-outline" href="#booking">Tambah Grill</a></article>
+<article class="package-card"><h3>Grill Plus</h3><div class="price">Hubungi Admin</div><p>Pilihan paket grill tambahan sesuai kebutuhan kelompok.</p><ul><li>Opsi paket tambahan</li><li>Fleksibel sesuai lokasi</li><li>Konfirmasi menu dan ketersediaan</li><li>Harga transparan sebelum booking</li></ul><a class="btn btn-outline" href="#booking">Tanya Paket</a></article>
+</div></div></section>
+<section class="rental" id="rental"><div class="container"><div class="section-head"><span class="eyebrow">RENTAL OUTDOOR</span><h2>Perlengkapan siap menemani</h2><p>Pilih perlengkapan tambahan untuk pengalaman camping yang lebih nyaman. Harga sewa dapat dikonfirmasi admin.</p></div><div class="gear-grid" id="gearGrid"></div></div></section>
+<section class="booking" id="booking"><div class="container"><div class="section-head"><span class="eyebrow">RESERVASI</span><h2>Rencanakan camping-mu</h2><p>Isi detail rencana dan kirim permintaan booking melalui WhatsApp admin.</p></div>
+<div class="booking-grid"><form class="booking-form" id="bookingForm"><div class="form-grid">
+<div class="field"><label for="custName">Nama lengkap</label><input id="custName" required placeholder="Nama kamu"></div>
+<div class="field"><label for="custPhone">Nomor WhatsApp</label><input id="custPhone" required type="tel" placeholder="08xxxxxxxxxx"></div>
+<div class="field"><label for="campLocation">Lokasi camping</label><select id="campLocation" required><option value="">Pilih destinasi</option><option>Timbanuh</option><option>Sembalun</option><option>Tete Batu</option><option>Pantai</option><option>Sungai Tempasan, Pringgasela</option><option>Lokasi mitra lainnya</option></select></div>
+<div class="field"><label for="campDate">Tanggal mulai</label><input id="campDate" type="date" required></div>
+<div class="field"><label for="duration">Durasi (malam)</label><select id="duration"><option value="1">1 malam</option><option value="2">2 malam</option><option value="3">3 malam</option><option value="4">4 malam</option></select></div>
+<div class="field"><label for="campPackage">Paket</label><select id="campPackage"><option>Camp Starter — Rp200.000 (indikatif)</option><option>Grill Basic — Rp150.000 (estimasi)</option><option>Grill Plus — tanya admin</option><option>Sewa alat saja</option></select></div>
+</div><div class="field"><label for="notes">Catatan tambahan</label><textarea id="notes" placeholder="Jumlah peserta, kebutuhan, dan lainnya"></textarea></div><button class="btn btn-primary" type="submit" style="width:100%">Kirim Booking via WhatsApp ↗</button></form>
+<div class="summary"><h3>🧾 Daftar sewa alat</h3><div class="cart-list" id="cartList">Belum ada perlengkapan yang dipilih. Tambahkan alat dari katalog.</div><div class="total"><span>Estimasi sewa alat</span><strong id="totalPrice">Rp0</strong></div><p class="summary-note">Perkiraan biaya dihitung dari harga indikatif katalog × jumlah × durasi. Harga aktual, stok, lokasi, dan paket akan dikonfirmasi admin.</p></div>
+</div></div></section>
+<section class="features" id="fitur"><div class="container"><div class="section-head"><span class="eyebrow">KENAPA LAMPAQ CAMP?</span><h2>Camping praktis dalam satu platform</h2><p>Konsep layanan digital yang menghubungkan pelanggan, perlengkapan, dan destinasi mitra.</p></div><div class="feature-grid">
+<div class="feature"><div class="feature-icon">📍</div><h3>Multi-lokasi</h3><p>Pilih destinasi mitra dari satu layanan booking.</p></div><div class="feature"><div class="feature-icon">🎒</div><h3>Paket & Add-on</h3><p>Bundling perlengkapan camp dan pilihan tambahan.</p></div><div class="feature"><div class="feature-icon">📦</div><h3>Stok terkelola</h3><p>Konsep ketersediaan stok untuk mengurangi pemesanan ganda.</p></div><div class="feature"><div class="feature-icon">💳</div><h3>Pembayaran digital</h3><p>Rencana dukungan QRIS, transfer, dan e-wallet.</p></div><div class="feature"><div class="feature-icon">🔖</div><h3>QR Check-in/out</h3><p>Serah-terima perlengkapan lebih mudah didokumentasikan.</p></div><div class="feature"><div class="feature-icon">💬</div><h3>WhatsApp</h3><p>Konfirmasi, pengingat, dan informasi lokasi melalui admin.</p></div>
+</div></div></section>
+<section class="cta"><div class="container"><span class="eyebrow">LET'S GO OUTDOOR</span><h2>Alam menunggu untuk dijelajahi</h2><p>Ajak teman, keluarga, atau komunitas. Lampaq Camp membantu menyiapkan pengalaman camping yang lebih praktis.</p><a class="btn btn-primary" href="#booking">Pesan Petualanganmu</a></div></section>
+</main>
+<div class="container" style="padding:18px 0;font-size:.72rem;color:#7b817c">Catatan foto: gambar destinasi digunakan sebagai referensi visual. Khusus Sungai Tempasan, gambar yang ditampilkan merupakan ilustrasi suasana sungai di Lombok Timur dan bukan dokumentasi lokasi yang terverifikasi.</div>
+<footer><div class="container footer-inner"><div><div class="footer-logo">LAMPAQ<span>CAMP</span> 🏕️</div><p>Camping Ground & Rental Outdoor Berbasis Digital</p></div><p>© 2026 Lampaq Camp • Lombok, Indonesia</p></div></footer>
+<script>
+const gearData=[
+{id:'tent',name:'Tenda 2–3 Orang',icon:'⛺',description:'Tempat beristirahat untuk kelompok kecil.',price:75000},
+{id:'sleeping',name:'Sleeping Bag',icon:'🛌',description:'Perlengkapan tidur untuk camping.',price:25000},
+{id:'mat',name:'Matras',icon:'🧘',description:'Alas tidur yang nyaman.',price:15000},
+{id:'lantern',name:'Lantern / Lampu',icon:'🏮',description:'Penerangan saat malam di camp.',price:20000},
+{id:'stove',name:'Kompor Portable',icon:'🔥',description:'Peralatan memasak di area camping.',price:30000},
+{id:'nesting',name:'Nesting',icon:'🍲',description:'Peralatan masak ringkas outdoor.',price:20000},
+{id:'chair',name:'Kursi Lipat',icon:'🪑',description:'Kursi praktis untuk area camp.',price:20000},
+{id:'carrier',name:'Carrier',icon:'🎒',description:'Tas untuk membawa perlengkapan.',price:25000}
+];
+const cart={};
+const rupiah=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
+function renderGear(){document.getElementById('gearGrid').innerHTML=gearData.map(g=>`<article class="gear-card"><div class="gear-icon">${g.icon}</div><h3>${g.name}</h3><p>${g.description}</p><div class="gear-price">${rupiah(g.price)} <small style="color:#6b7280;font-weight:600">/ malam</small></div><button class="btn btn-outline" onclick="addGear('${g.id}')">+ Tambah ke sewa</button></article>`).join('')}
+function addGear(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function removeGear(id){if(cart[id]>1)cart[id]--;else delete cart[id];renderCart()}
+function renderCart(){const ids=Object.keys(cart);const duration=Number(document.getElementById('duration').value||1);const box=document.getElementById('cartList');if(!ids.length){box.textContent='Belum ada perlengkapan yang dipilih. Tambahkan alat dari katalog.';document.getElementById('totalPrice').textContent='Rp0';return}
+let total=0;box.innerHTML=ids.map(id=>{const item=gearData.find(g=>g.id===id),line=item.price*cart[id]*duration;total+=line;return `<div class="cart-row"><span>${item.name} × ${cart[id]}<br><small>${rupiah(item.price)} × ${duration} malam</small></span><span>${rupiah(line)} <button type="button" onclick="removeGear('${id}')">−</button></span></div>`}).join('');document.getElementById('totalPrice').textContent=rupiah(total)}
+document.getElementById('duration').addEventListener('change',renderCart);
+document.getElementById('menuToggle').addEventListener('click',()=>document.getElementById('navLinks').classList.toggle('open'));
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navLinks').classList.remove('open')));
+document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();const ids=Object.keys(cart);const name=document.getElementById('custName').value;const phone=document.getElementById('custPhone').value;const location=document.getElementById('campLocation').value;const date=document.getElementById('campDate').value;const duration=document.getElementById('duration').value;const pkg=document.getElementById('campPackage').value;const notes=document.getElementById('notes').value;let gear=ids.length?ids.map(id=>`- ${gearData.find(g=>g.id===id).name} (${cart[id]} unit)`).join('\n'):'- Tidak menyewa alat tambahan';const message=`Halo Admin Lampaq Camp! Saya ingin mengajukan booking:\n\nNama: ${name}\nWhatsApp: ${phone}\nLokasi: ${location}\nTanggal: ${date}\nDurasi: ${duration} malam\nPaket: ${pkg}\n\nPerlengkapan:\n${gear}\nEstimasi sewa alat: ${document.getElementById('totalPrice').textContent}\nCatatan: ${notes||'-'}\n\nMohon konfirmasi ketersediaan, harga final, dan detail booking. Terima kasih!`;const adminPhone='6281234567890';window.open(`https://wa.me/${adminPhone}?text=${encodeURIComponent(message)}`,'_blank')});
+renderGear();renderCart();
+</script>
+</body>
+</html>
